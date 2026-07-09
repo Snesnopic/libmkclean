@@ -36,6 +36,8 @@ static err_t ReadDataInt(ebml_integer *Element, stream *Input, const ebml_parser
     int i;
 
     assert(Element->Base.DataSize <= 8);
+    if (Element->Base.DataSize > 8)
+        return ERR_INVALID_DATA;
 
     Element->Base.bValueIsSet = 0;
 
@@ -68,6 +70,8 @@ static err_t ReadDataSignedInt(ebml_integer *Element, stream *Input, const ebml_
     int i;
 
     assert(Element->Base.DataSize <= 8);
+    if (Element->Base.DataSize > 8)
+        return ERR_INVALID_DATA;
 
     Element->Base.bValueIsSet = 0;
 
