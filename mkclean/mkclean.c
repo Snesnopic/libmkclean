@@ -969,8 +969,11 @@ static int CleanTracks(ebml_master *Tracks, int srcProfile, int *dstProfile, ebm
         Elt = EBML_MasterFindChild(CurTrack,MATROSKA_getContextVideo());
         if (Elt)
         {
-            Width = (int)EBML_IntegerValue((ebml_integer*)EBML_MasterFindChild((ebml_master*)Elt,MATROSKA_getContextPixelWidth()));
-            Height = (int)EBML_IntegerValue((ebml_integer*)EBML_MasterFindChild((ebml_master*)Elt,MATROSKA_getContextPixelHeight()));
+            // a missing size counts as 0, so the track is reported as invalid below instead of read through NULL
+            Elt2 = EBML_MasterFindChild((ebml_master*)Elt,MATROSKA_getContextPixelWidth());
+            Width = Elt2 ? (int)EBML_IntegerValue((ebml_integer*)Elt2) : 0;
+            Elt2 = EBML_MasterFindChild((ebml_master*)Elt,MATROSKA_getContextPixelHeight());
+            Height = Elt2 ? (int)EBML_IntegerValue((ebml_integer*)Elt2) : 0;
 	        if (Width==0 || Height==0)
 	        {
 		        TextPrintf(StdErr,T("The track %d at %") TPRId64 T(" has invalid pixel dimensions %dx%d!\r\n"), TrackNum,EBML_ElementPosition((ebml_element*)CurTrack),Width,Height);
