@@ -681,7 +681,7 @@ static ebml_element *CheckMatroskaHead(const ebml_element *Head, const ebml_pars
         else if (EBML_ElementIsType(SubElement, MATROSKA_getContextSegment()))
             return SubElement;
         else
-            EBML_ElementSkipData(SubElement,Input,NULL,NULL,0);
+            EBML_ElementSkipData(SubElement,Input,&SubContext,NULL,0);
         NodeDelete((node*)SubElement);
         SubElement = EBML_FindNextElement(Input, &SubContext, &UpperElement, 1);
     }
